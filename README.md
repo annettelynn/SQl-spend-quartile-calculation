@@ -1,8 +1,8 @@
-### Ad Campaign Quartile Analysis Query
+### Ad Campaign Quartile Analysis 
 
 This SQL query performs a quartile-based analysis on ad campaign data from the `ads_campaign` table by cleaning raw data, computing derived metrics to divide campaigns into four spend quartiles, and aggregating key performance indicators (KPIs) for each quartile. The query uses Common Table Expressions (CTEs) for modularity. Below is a breakdown of each section.
 
-#### Step 1: Data Cleaning and Base Preparation (BaseData CTE)
+#### Step 1: Data Cleaning 
 ```sql
 WITH BaseData AS 
 (
@@ -26,7 +26,7 @@ WITH BaseData AS
   - Cleans `Conversion_Rate`: Removes the '%' symbol (e.g., '5%' becomes '5'), casts it to `FLOAT`, and divides by 100 to convert to a decimal (e.g., 0.05).
   - Cleans `ROI`: Replaces commas with dots (e.g., '1,5' becomes '1.5' for decimal handling in regions using comma separators), then casts to `FLOAT`.
 
-#### Step 2: Derived Metrics and Quartile Assignment (SpendQuartiles CTE)
+#### Step 2: Quartile assignment 
 ```sql
 SpendQuartiles AS (
     SELECT 
@@ -46,7 +46,7 @@ SpendQuartiles AS (
   - `CTR` (Click-Through Rate): Computes as `(Clicks * 100.0 / Impressions)` to get the percentage of impressions that resulted in clicks.
 - **Output**: Enhanced dataset with quartiles and metrics, where `*` includes all columns from `BaseData`.
 
-#### Step 3: Aggregation and Final Output
+#### Step 3: Aggregation and Final output
 ```sql
 SELECT 
     Spend_Quartile,
@@ -59,7 +59,7 @@ FROM SpendQuartiles
 GROUP BY Spend_Quartile
 ORDER BY Spend_Quartile;
 ```
-- **Purpose**: Summarizes the data by quartile to reveal performance trends across spend levels.
+- **Purpose**: Summarises the data by quartile to reveal performance trends across spend levels.
 - **Key Actions**:
   - `GROUP BY Spend_Quartile`: Aggregates rows for each quartile (1–4).
   - `COUNT(DISTINCT Campaign_ID) AS Campaign_Count`: Counts unique campaigns per quartile.
@@ -69,3 +69,6 @@ ORDER BY Spend_Quartile;
 
 ### Output
 This helps identify if higher-spend campaigns (higher quartiles) yield better returns, informing budget allocation.
+
+![Output](https://github.com/annettelynn/SQL-spend-quartile-calculation/blob/main/Outcome%20spendquartile.png)
+
